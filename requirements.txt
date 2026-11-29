@@ -1,0 +1,16 @@
+# 曹春晓因子复现 —— 运行环境（Python 3.13）
+#
+# 数据源是本地目录 行情数据/ 下的 parquet（不入版本库），读取只需要 pandas / pyarrow。
+# 不再有数据层构建脚本、因子框架层和 DuckDB 仓库——那套技术栈已于 2026-10-29 移除。
+#
+#   【核心】pandas / numpy / pyarrow —— 读 parquet、算因子、跑回测
+#   【绘图】matplotlib（回测图）
+#
+# 安装：/opt/anaconda3/bin/pip install -r requirements.txt
+
+pandas==2.3.3
+numpy==2.3.5
+pyarrow==21.0.0
+
+# 绘图
+matplotlib==3.10.8
