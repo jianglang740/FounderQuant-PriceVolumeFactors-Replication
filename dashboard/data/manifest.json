@@ -1,0 +1,1022 @@
+{
+ "generatedAt": "2026-12-02 00:34",
+ "categories": [
+  {
+   "key": "fangzheng",
+   "name": "方正金工高频量价因子",
+   "groups": [
+    {
+     "key": "shidumaoxian",
+     "name": "适度冒险",
+     "report": "方正证券《成交量激增时刻蕴含的 alpha 信息——多因子选股系列研究之一》（2022 年 4 月 12 日，曹春晓 S1220522030005）",
+     "summary": "复现 Rank IC **-8.88%**（研报 -8.89%），7 个因子列**全部负向**，研报\"波动维度月稳更强、收益维度月均更强\"的子因子结构**双双复刻**；但多空组合年化 19.06%（研报 37.46%）、月胜率 71.9%（研报 87.7%）。我们把研报的市值+行业正交化在本样本上重做了一遍，多空只从 19.06% 变到 19.86%——**差距不是中性化造成的**；更可能来自样本期（与研报只重叠 14 个月，研报覆盖的 2013–2020 截面离散度高约 18%，其中 2015–2016 高出 50% 以上），但这一解释也只覆盖一部分，其余如实保留。",
+     "file": "data/fangzheng/shidumaoxian.json",
+     "items": [
+      {
+       "column": "fct_vol_m",
+       "label": "耀眼波动率 月均",
+       "star": false
+      },
+      {
+       "column": "fct_vol_s",
+       "label": "耀眼波动率 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_vol",
+       "label": "耀眼波动率",
+       "star": false
+      },
+      {
+       "column": "fct_ret_m",
+       "label": "耀眼收益率 月均",
+       "star": false
+      },
+      {
+       "column": "fct_ret_s",
+       "label": "耀眼收益率 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_ret",
+       "label": "耀眼收益率",
+       "star": false
+      },
+      {
+       "column": "fct_sdmx",
+       "label": "适度冒险",
+       "star": true
+      }
+     ],
+     "logic": "研报从日内成交量激增时刻切入：放量往往伴随信息冲击，若激增时刻的价格波动与收益都显著偏离当日截面常态，说明交易拥挤或反应过度。因子把「耀眼波动率」与「耀眼收益率」同截面均值的距离按月聚合，偏离越远，未来收益越差，方向为负。"
+    },
+    {
+     "key": "wanzhengchaoxi",
+     "name": "完整潮汐",
+     "report": "方正证券《个股成交量的潮汐变化及\"潮汐\"因子构建——多因子选股系列研究之二》（2022 年 5 月 8 日，曹春晓 S1220522030005）",
+     "summary": "未正交化月频 Rank IC **-7.30%**（研报 -7.90%），五个因子列方向全部为负，合成因子强于强势/弱势两个分量，**复现成功**；月胜率与多空收益低于研报，主要来自样本期与未正交化的差异。",
+     "file": "data/fangzheng/wanzhengchaoxi.json",
+     "items": [
+      {
+       "column": "fct_tide_full",
+       "label": "全潮汐",
+       "star": false
+      },
+      {
+       "column": "fct_tide_strong",
+       "label": "强势半潮汐",
+       "star": false
+      },
+      {
+       "column": "fct_tide_weak_mean",
+       "label": "弱势半潮汐 月均",
+       "star": false
+      },
+      {
+       "column": "fct_tide_weak_std",
+       "label": "弱势半潮汐 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_wqd",
+       "label": "完整潮汐",
+       "star": true
+      }
+     ],
+     "logic": "个股成交量在日内呈潮汐式起落。研报先用 9 分钟邻域成交量定位「顶峰、涨潮、退潮」时刻，再用这些时刻之间的价格变化速率刻画一段完整潮汐及强势/弱势半潮汐。潮汐越强，说明日内交易对价格的推动越剧烈，未来收益越低。"
+    },
+    {
+     "key": "yongpanggaofeng",
+     "name": "勇攀高峰",
+     "report": "方正证券《个股波动率的变动及\"勇攀高峰\"因子构建——多因子选股系列研究之三》（2022 年 5 月 30 日，曹春晓 S1220522030005）",
+     "summary": "未正交化月频 Rank IC **+5.19%**（研报 +5.62%），子因子方向全部复现，Q10 组合年化 **15.22%**、月胜率 **57.9%**——**方向与量级复现成功**，但十分组单调性弱于研报，合成因子的排序主要由\"月稳攀登\"贡献。",
+     "file": "data/fangzheng/yongpanggaofeng.json",
+     "items": [
+      {
+       "column": "fct_yp_mean",
+       "label": "攀登 月均",
+       "star": false
+      },
+      {
+       "column": "fct_yp_std",
+       "label": "攀登 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_ypgf",
+       "label": "勇攀高峰",
+       "star": true
+      }
+     ],
+     "logic": "研报关注异常高波动分钟里「价格波动」与「收益/波动比」的协方差：若高波动同时伴随高收益效率，说明资金在主动推升。月内对该协方差取均值与标准差并按研报结构合成，值越大越偏正向。"
+    },
+    {
+     "key": "qiuduiyingbi",
+     "name": "球队硬币",
+     "report": "方正证券《个股动量效应的识别及\"球队硬币\"因子构建——多因子选股系列研究之四》（2022 年 6 月，曹春晓 S1220522030005）",
+     "summary": "复现 Rank IC **-8.26%**（研报 -9.67%），方向与量级一致，合成因子的稳定性增益成立。",
+     "file": "data/fangzheng/qiuduiyingbi.json",
+     "items": [
+      {
+       "column": "fct_interday_raw",
+       "label": "传统日间反转",
+       "star": false
+      },
+      {
+       "column": "fct_interday_volflip",
+       "label": "日间反转-波动翻转",
+       "star": false
+      },
+      {
+       "column": "fct_interday_turnflip",
+       "label": "日间反转-换手翻转",
+       "star": false
+      },
+      {
+       "column": "fct_interday_modified",
+       "label": "修正日间反转",
+       "star": false
+      },
+      {
+       "column": "fct_intraday_raw",
+       "label": "传统日内反转",
+       "star": false
+      },
+      {
+       "column": "fct_intraday_volflip",
+       "label": "日内反转-波动翻转",
+       "star": false
+      },
+      {
+       "column": "fct_intraday_turnflip",
+       "label": "日内反转-换手翻转",
+       "star": false
+      },
+      {
+       "column": "fct_intraday_modified",
+       "label": "修正日内反转",
+       "star": false
+      },
+      {
+       "column": "fct_overnight_raw",
+       "label": "隔夜距离",
+       "star": false
+      },
+      {
+       "column": "fct_overnight_volflip",
+       "label": "隔夜反转-波动翻转",
+       "star": false
+      },
+      {
+       "column": "fct_overnight_turnflip",
+       "label": "隔夜反转-换手翻转",
+       "star": false
+      },
+      {
+       "column": "fct_overnight_modified",
+       "label": "修正隔夜反转",
+       "star": false
+      },
+      {
+       "column": "fct_team_coin",
+       "label": "球队硬币",
+       "star": true
+      }
+     ],
+     "logic": "把个股日间、日内、隔夜的动量/反转分别与截面比较，再用波动与换手做「硬币式」翻转修正：同样的价格变化，在高波动或高换手环境下更可能是噪声，应反向理解。三个维度修正后等权合成为球队硬币，整体呈反转（负向）。"
+    },
+    {
+     "key": "yunkaiwusan",
+     "name": "云开雾散",
+     "report": "方正证券《波动率的波动率与投资者模糊性厌恶——多因子选股系列研究之五》（2022 年 8 月，曹春晓 S1220522030005）",
+     "summary": "复现 Rank IC **-8.64%**（研报 -9.81%），15 列（14 个中间列 + 1 个合成）**全部负向**，子因子结构（关联度最强、金额比≈数量比、修正强于未修正）与研报一致。",
+     "file": "data/fangzheng/yunkaiwusan.json",
+     "items": [
+      {
+       "column": "fct_ambcorr_mean",
+       "label": "模糊关联度 月均",
+       "star": false
+      },
+      {
+       "column": "fct_ambcorr_std",
+       "label": "模糊关联度 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_ambcorr",
+       "label": "模糊关联度",
+       "star": false
+      },
+      {
+       "column": "fct_amtratio_mean",
+       "label": "模糊金额比 月均",
+       "star": false
+      },
+      {
+       "column": "fct_amtratio_std",
+       "label": "模糊金额比 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_amtratio",
+       "label": "模糊金额比",
+       "star": false
+      },
+      {
+       "column": "fct_volratio_mean",
+       "label": "模糊数量比 月均",
+       "star": false
+      },
+      {
+       "column": "fct_volratio_std",
+       "label": "模糊数量比 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_volratio",
+       "label": "模糊数量比",
+       "star": false
+      },
+      {
+       "column": "fct_spread_mean",
+       "label": "模糊价差 月均",
+       "star": false
+      },
+      {
+       "column": "fct_spread_std",
+       "label": "模糊价差 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_spread",
+       "label": "模糊价差",
+       "star": false
+      },
+      {
+       "column": "fct_corrspread_mean",
+       "label": "修正模糊价差 月均",
+       "star": false
+      },
+      {
+       "column": "fct_corrspread",
+       "label": "修正模糊价差",
+       "star": false
+      },
+      {
+       "column": "fct_yun_kai_wu_san",
+       "label": "云开雾散",
+       "star": true
+      }
+     ],
+     "logic": "研报用「波动率的波动率」度量投资者面对的模糊性，并考察模糊性与成交额、成交量、价差的日内关联。模糊关联度、金额比、数量比、价差等维度越偏离市场常态，定价越不充分，未来收益越低。"
+    },
+    {
+     "key": "feiepuhuo",
+     "name": "飞蛾扑火",
+     "report": "方正证券《个股股价跳跃及其对振幅因子的改进——多因子选股系列研究之六》（2022 年 8 月，曹春晓 S1220522030005）",
+     "summary": "未正交化月频 Rank IC **-7.94%**（研报 -8.90%），七列方向全部为负；\"月跳跃度\"与\"修正振幅\"两个维度都复现，**复现成功**；月跳跃度在本文样本中单调性弱（IC 靠 Q10 尾部），修正振幅单调性较好。",
+     "file": "data/fangzheng/feiepuhuo.json",
+     "items": [
+      {
+       "column": "fct_jump_mean",
+       "label": "跳跃度 月均",
+       "star": false
+      },
+      {
+       "column": "fct_jump_std",
+       "label": "跳跃度 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_jump",
+       "label": "跳跃度",
+       "star": false
+      },
+      {
+       "column": "fct_amp_rev1",
+       "label": "修正振幅 1",
+       "star": false
+      },
+      {
+       "column": "fct_amp_rev2",
+       "label": "修正振幅 2",
+       "star": false
+      },
+      {
+       "column": "fct_amp_rev",
+       "label": "修正振幅",
+       "star": false
+      },
+      {
+       "column": "fct_fmph",
+       "label": "飞蛾扑火",
+       "star": true
+      }
+     ],
+     "logic": "用分钟收益的单利与连续复利之差构造「跳跃度」，捕捉价格跳跃中的非线性残差；再用跳跃度对传统振幅做方向修正（太阳型/火把型）。跳跃与修正振幅越极端，未来收益越差。"
+    },
+    {
+     "key": "shuizhongxingzhou",
+     "name": "水中行舟",
+     "report": "方正证券《个股成交额的市场跟随性与\"水中行舟\"因子——多因子选股系列研究之九》（2023 年 2 月 15 日，曹春晓 S1220522030005、陈宗伟）",
+     "summary": "未正交化月频 Rank IC **-9.82%**（研报 -9.36%），十分组严格单调，合并两腿后月胜率 82.5%——**复现成功**。",
+     "file": "data/fangzheng/shuizhongxingzhou.json",
+     "items": [
+      {
+       "column": "fct_suibo",
+       "label": "随波逐流",
+       "star": false
+      },
+      {
+       "column": "m_guyan",
+       "label": "月均孤雁",
+       "star": false
+      },
+      {
+       "column": "s_guyan",
+       "label": "月稳孤雁",
+       "star": false
+      },
+      {
+       "column": "fct_guyan",
+       "label": "孤雁出群",
+       "star": false
+      },
+      {
+       "column": "fct_sxzh",
+       "label": "水中行舟",
+       "star": true
+      }
+     ],
+     "logic": "研报把成交额拆成「随波逐流」与「孤雁出群」两面：前者看个股成交额是否跟随市场节奏，后者看个股与同类股票的背离。两者方向相反，按研报结构合成后，成交额越背离市场，未来收益越低。"
+    },
+    {
+     "key": "huayinlinjian",
+     "name": "花隐林间",
+     "report": "方正证券《推动个股价格变化的因素分解与\"花隐林间\"因子——多因子选股系列研究之十》（2023 年 3 月 27 日，曹春晓 S1220522030005、陈宗伟）",
+     "summary": "未正交化月频 Rank IC **-10.45%**（研报 -9.34%），十分组秩相关 -0.99，Q1−Q10 年化 **26.02%**、月胜率 **77.2%**——**复现成功**。",
+     "file": "data/fangzheng/huayinlinjian.json",
+     "items": [
+      {
+       "column": "fct_chao",
+       "label": "朝没晨雾",
+       "star": false
+      },
+      {
+       "column": "fct_wu",
+       "label": "午蔽古木",
+       "star": false
+      },
+      {
+       "column": "fct_ye",
+       "label": "夜眠霜路",
+       "star": false
+      },
+      {
+       "column": "fct_huayin",
+       "label": "花隐林间",
+       "star": true
+      }
+     ],
+     "logic": "用分钟收益对成交量变化及其滞后项做带截距回归，把价格变化分解为「市场/基本面推动」与「突发信息噪声」。朝没晨雾、午蔽古木、夜眠霜路分别刻画噪声、截距强弱与隔夜信息，三列 z 后合成，噪声越强未来收益越低。"
+    },
+    {
+     "key": "daizhueryijiu",
+     "name": "待著而救",
+     "report": "方正证券《大单成交后的跟随效应与\"待著而救\"因子——多因子选股系列研究之十一》（2023 年 6 月，曹春晓 S1220522030005）",
+     "summary": "复现 Rank IC **-11.74%**（研报 -9.28%），三个因子列**全部负向**，研报关于\"月均子因子 IC 更高、月稳子因子 ICIR 更高\"的结构性判断**双双成立**；但与云开雾散一样，等权合成弱于最强的子因子。",
+     "file": "data/fangzheng/daizhueryijiu.json",
+     "items": [
+      {
+       "column": "fct_dzej_mean",
+       "label": "跟随系数 月均",
+       "star": false
+      },
+      {
+       "column": "fct_dzej_std",
+       "label": "跟随系数 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_dzej",
+       "label": "待著而救",
+       "star": true
+      }
+     ],
+     "logic": "个股出现海量成交后，后续几分钟的成交量是否跟随，反映大单之后的接力意愿。研报取当日成交量最大的若干分钟为「优势时刻」，计算其后 5 分钟量能相对该分钟的跟随系数；跟随越强，未来收益越低。"
+    },
+    {
+     "key": "duokongboyi",
+     "name": "多空博弈",
+     "report": "方正证券《股票日内多空博弈激烈程度度量与\"多空博弈\"因子构建——多因子选股系列研究之十四》（2023 年，曹春晓 S1220522030005）",
+     "summary": "未正交化月频 Rank IC **-9.92%**（研报 -9.73%），十一列方向全部为负，**复现成功**；合成因子十分组秩相关 -0.879，Q1−Q10 年化 20.08%、月胜率 66.7%。",
+     "file": "data/fangzheng/duokongboyi.json",
+     "items": [
+      {
+       "column": "fct_bsr_mean",
+       "label": "成交量博弈-收益率 月均",
+       "star": false
+      },
+      {
+       "column": "fct_bsr_std",
+       "label": "成交量博弈-收益率 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_bsr",
+       "label": "成交量博弈-收益率",
+       "star": false
+      },
+      {
+       "column": "fct_bsp_mean",
+       "label": "成交量博弈-日内相对位置 月均",
+       "star": false
+      },
+      {
+       "column": "fct_bsp_std",
+       "label": "成交量博弈-日内相对位置 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_bsp",
+       "label": "成交量博弈-日内相对位置",
+       "star": false
+      },
+      {
+       "column": "fct_vbs",
+       "label": "成交量博弈",
+       "star": false
+      },
+      {
+       "column": "fct_amp_mean",
+       "label": "振幅博弈 月均",
+       "star": false
+      },
+      {
+       "column": "fct_amp_std",
+       "label": "振幅博弈 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_ab",
+       "label": "振幅博弈",
+       "star": false
+      },
+      {
+       "column": "fct_dkby",
+       "label": "多空博弈",
+       "star": true
+      }
+     ],
+     "logic": "研报把日内每分钟的成交量/振幅按「过去 5 分钟收益」或「日内相对位置」排序，用正序与倒序累积和之差度量多空博弈的激烈程度，再做截面距离化。博弈越激烈，未来收益越低。"
+    },
+    {
+     "key": "xietongxiaoying",
+     "name": "协同效应",
+     "report": "方正证券《日内协同股票性价比度量与\"协同效应\"因子构建——多因子选股系列研究之十六》（2024 年 3 月 19 日，曹春晓 S1220522030005）",
+     "summary": "**部分复现**——协同价差子因子复现（-10.07%，研报 -9.36%），但成交量协同子因子符号相反（+3.30%，研报 -6.82%）， 合成因子 -4.67%（研报 -10.76%）。",
+     "file": "data/fangzheng/xietongxiaoying.json",
+     "items": [
+      {
+       "column": "fct_vs_mean",
+       "label": "成交量协同 月均",
+       "star": false
+      },
+      {
+       "column": "fct_vs_std",
+       "label": "成交量协同 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_vs",
+       "label": "成交量协同",
+       "star": false
+      },
+      {
+       "column": "fct_ps_mean",
+       "label": "协同价差 月均",
+       "star": false
+      },
+      {
+       "column": "fct_ps_std",
+       "label": "协同价差 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_ps",
+       "label": "协同价差",
+       "star": false
+      },
+      {
+       "column": "fct_xty",
+       "label": "协同效应",
+       "star": true
+      }
+     ],
+     "logic": "从「协同」角度衡量股票性价比：一边看个股成交量与同状态股票的协同程度，一边看个股相对最协同股票群的收益差（协同价差）。协同越强、价差越不利，未来收益越低；本复现中成交量协同子因子符号与研报相反。"
+    },
+    {
+     "key": "yishitongren",
+     "name": "一视同仁",
+     "report": "方正证券《成交量激增与骤降时刻的对称性与\"一视同仁\"因子构建——多因子选股系列研究之十八》（2024 年 5 月 23 日，曹春晓 S1220522030005）",
+     "summary": "复现 Rank IC **−7.05%**（研报 −7.39%）、ICIR −0.696（未年化）、Q1 年化 **14.43%**、多空年化 **14.85%**、月胜率 70.2%；IC 与研报几乎重合，多空收益只有研报的一半上下。**等权合成弱于最强的子因子**（−7.05% vs 波动公平 −7.24%），分组区分度主要来自因子值最高的 Q10 档。研报用 Box-Cox 的理由（\"骤降侧可能缺失\"）在本数据上不成立，但 Box-Cox 确实把每侧事件数从 18 个提到 33 个。",
+     "file": "data/fangzheng/yishitongren.json",
+     "items": [
+      {
+       "column": "fct_volfair",
+       "label": "波动公平度",
+       "star": false
+      },
+      {
+       "column": "fct_retfair",
+       "label": "收益公平度",
+       "star": false
+      },
+      {
+       "column": "fct_ysrt",
+       "label": "一视同仁",
+       "star": true
+      }
+     ],
+     "logic": "研报比较成交量激增与骤降时刻的对称性：若激增与骤降时刻的波动、收益差异很大，说明市场对两类冲击「不一视同仁」。波动公平度与收益公平度按日内收益加权后月度聚合，越极端未来收益越低。"
+    },
+    {
+     "key": "jiliuyongjin",
+     "name": "激流勇进",
+     "report": "方正证券《个股交易放量期间的买入强度刻画与\"激流勇进\"因子构建——多因子选股系列研究之十九》（2024 年 8 月 29 日，曹春晓 S1220522030005）",
+     "summary": "未正交化月频 Rank IC **+7.57%**（研报 +8.00%），正向复现；但 Q10−Q1 的月度均值只有 +0.24%、胜率 49%，多空收益远低于研报（诊断口径年化约 1% vs 38.94%）——**IC 复现、收益端不复制**。",
+     "file": "data/fangzheng/jiliuyongjin.json",
+     "items": [
+      {
+       "column": "fct_jjxj",
+       "label": "激流勇进",
+       "star": true
+      }
+     ],
+     "logic": "在放量期间刻画买入强度：把分钟按放量/缩量与上涨/下跌分成四状态，比较各状态内成交额占比与成交量占比之差。放量下跌状态下的买入强度越大，说明逆势承接越强，未来收益越高（正向）。"
+    },
+    {
+     "key": "anliuyongdong",
+     "name": "暗流涌动",
+     "report": "方正证券《个股日内成交量分布特征与日内流动性弹性刻画——多因子选股系列研究之二十三》（2025 年 8 月 27 日，曹春晓 S1220522030005）",
+     "summary": "成交量熵值子因子复现（月均 IC **-5.91%**，研报合成 -5.72%），但流动性弹性子因子在本文样本中严重失效（**-1.90%**，研报 -7.14%）， 合成因子 **-3.61%**（研报 -7.65%）——**部分复现**：熵值维度的逻辑成立，弹性维度的逻辑在 2021–2025 是不成立的。",
+     "file": "data/fangzheng/anliuyongdong.json",
+     "items": [
+      {
+       "column": "fct_ent_mean",
+       "label": "成交量熵值 月均",
+       "star": false
+      },
+      {
+       "column": "fct_ent_std",
+       "label": "成交量熵值 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_ent",
+       "label": "成交量熵值",
+       "star": false
+      },
+      {
+       "column": "fct_elas_mean",
+       "label": "流动性弹性 月均",
+       "star": false
+      },
+      {
+       "column": "fct_elas_std",
+       "label": "流动性弹性 月稳",
+       "star": false
+      },
+      {
+       "column": "fct_elas",
+       "label": "流动性弹性",
+       "star": false
+      },
+      {
+       "column": "fct_anliu",
+       "label": "暗流涌动",
+       "star": true
+      }
+     ],
+     "logic": "从两个角度刻画日内成交量的「暗流」：一是成交量熵值，衡量个股交易节奏是跟随市场还是集中在少数时段；二是流动性弹性，衡量放量时刻的价格敏感度。两者都取「离截面均值的距离」，偏离常态越远，未来收益越低。"
+    },
+    {
+     "key": "dishuichuanshi",
+     "name": "滴水穿石",
+     "report": "方正证券《个股日内成交量周期性节奏刻画与\"滴水穿石\"因子构建——多因子选股系列研究之二十四》（2025 年，曹春晓 S1220522030005）",
+     "summary": "月频 Rank IC **+12.85%**（研报\"低频化\"版 10.87%、主表 8.69%），ICIR +0.878，十分组秩相关 **+0.988**， Q1−Q10 年化 **34.94%**、月胜率 **78.9%**——**复现成功，且略强于研报**。",
+     "file": "data/fangzheng/dishuichuanshi.json",
+     "items": [
+      {
+       "column": "fct_dscs",
+       "label": "滴水穿石",
+       "star": true
+      }
+     ],
+     "logic": "研报对日内分钟成交量做去均值、Hann 窗与 FFT，考察 2–5 分钟周期频带的功率占比，刻画成交量的周期性节奏。节奏越强，说明交易行为越有规律，未来收益越高（正向）。"
+    }
+   ]
+  },
+  {
+   "key": "huatai",
+   "name": "华泰证券大类因子",
+   "groups": [
+    {
+     "key": "valuation",
+     "name": "估值",
+     "report": "华泰证券《华泰单因子测试之估值类因子——华泰多因子系列之二》（2016-09-29，林晓明、陈烨）",
+     "summary": "本阶段复现 10 个估值因子中日线数据可支撑的 4 个——EP、BP、SP、DP；四个方向全部为正，**BP 最强（Rank IC +5.75%）**、SP 次之（+4.13%）、EP/DP 的 Rank IC 为正但十分组多空很弱。与研报\"BP 综合表现最优、EP 偏弱\"的结构一致。",
+     "file": "data/huatai/valuation.json",
+     "items": [
+      {
+       "column": "fct_ep",
+       "label": "EP（盈利收益率）",
+       "star": false
+      },
+      {
+       "column": "fct_bp",
+       "label": "BP（账面市值比）",
+       "star": false
+      },
+      {
+       "column": "fct_sp",
+       "label": "SP（营收市值比）",
+       "star": false
+      },
+      {
+       "column": "fct_dp",
+       "label": "DP（股息率）",
+       "star": false
+      }
+     ],
+     "logic": "用日线估值字段构造 EP、BP、SP、DP：盈利、净资产、营收、股息相对市值的比率。估值越便宜（比率越高），未来预期收益越高，四个因子方向均为正。"
+    },
+    {
+     "key": "momentum",
+     "name": "动量",
+     "report": "华泰证券《华泰单因子测试之动量类因子——华泰多因子系列之四》（2016-12-20，含改进动量）",
+     "summary": "13 个动量/改进动量因子**全部负向**（A 股短期反转），`exp_wgt_return_6m` 最强（Rank IC **−9.09%**、Q10−Q1 年化 **−21.33%**、有效方向月胜率 64.1%）；HAlpha 用全 A 流通市值加权收益代理，Rank IC −3.22%，与其余动量因子的相关接近 0，是独立的一维。",
+     "file": "data/huatai/momentum.json",
+     "items": [
+      {
+       "column": "fct_return_1m",
+       "label": "收益率 1M",
+       "star": false
+      },
+      {
+       "column": "fct_return_3m",
+       "label": "收益率 3M",
+       "star": false
+      },
+      {
+       "column": "fct_return_6m",
+       "label": "收益率 6M",
+       "star": false
+      },
+      {
+       "column": "fct_return_12m",
+       "label": "收益率 12M",
+       "star": false
+      },
+      {
+       "column": "fct_wgt_return_1m",
+       "label": "换手加权收益 1M",
+       "star": false
+      },
+      {
+       "column": "fct_wgt_return_3m",
+       "label": "换手加权收益 3M",
+       "star": false
+      },
+      {
+       "column": "fct_wgt_return_6m",
+       "label": "换手加权收益 6M",
+       "star": false
+      },
+      {
+       "column": "fct_wgt_return_12m",
+       "label": "换手加权收益 12M",
+       "star": false
+      },
+      {
+       "column": "fct_exp_wgt_return_1m",
+       "label": "指数衰减加权收益 1M",
+       "star": false
+      },
+      {
+       "column": "fct_exp_wgt_return_3m",
+       "label": "指数衰减加权收益 3M",
+       "star": false
+      },
+      {
+       "column": "fct_exp_wgt_return_6m",
+       "label": "指数衰减加权收益 6M",
+       "star": false
+      },
+      {
+       "column": "fct_exp_wgt_return_12m",
+       "label": "指数衰减加权收益 12M",
+       "star": false
+      },
+      {
+       "column": "fct_halpha",
+       "label": "HAlpha（60M 回归截距，proxy）",
+       "star": false
+      }
+     ],
+     "logic": "从过去 1/3/6/12 个月的原始收益、换手加权收益与指数衰减加权收益刻画动量，并用 60 个月市场回归截距构造 HAlpha。A 股样本上整体呈反转，短期与换手加权版本尤其明显。"
+    },
+    {
+     "key": "turnover",
+     "name": "换手率",
+     "report": "华泰证券《华泰单因子测试之换手率类因子——华泰多因子系列之五》（2017-01-09）",
+     "summary": "12 个换手率因子**全部负向**（高换手 → 未来收益低）；`std_turn_1m` 的 Rank IC 最强（−9.96%），`bias_std_turn_1m` 的 ICIR 最高（−0.807）、有效方向月胜率 70.1%；原始 turn 因子与 20 日换手率相关 0.82～1.00，几乎是纯风格暴露，乖离率因子（bias_*）的相关性更低、信息更独立。",
+     "file": "data/huatai/turnover.json",
+     "items": [
+      {
+       "column": "fct_turn_1m",
+       "label": "日均换手 1M",
+       "star": false
+      },
+      {
+       "column": "fct_turn_3m",
+       "label": "日均换手 3M",
+       "star": false
+      },
+      {
+       "column": "fct_turn_6m",
+       "label": "日均换手 6M",
+       "star": false
+      },
+      {
+       "column": "fct_bias_turn_1m",
+       "label": "换手乖离 1M",
+       "star": false
+      },
+      {
+       "column": "fct_bias_turn_3m",
+       "label": "换手乖离 3M",
+       "star": false
+      },
+      {
+       "column": "fct_bias_turn_6m",
+       "label": "换手乖离 6M",
+       "star": false
+      },
+      {
+       "column": "fct_std_turn_1m",
+       "label": "换手标准差 1M",
+       "star": false
+      },
+      {
+       "column": "fct_std_turn_3m",
+       "label": "换手标准差 3M",
+       "star": false
+      },
+      {
+       "column": "fct_std_turn_6m",
+       "label": "换手标准差 6M",
+       "star": false
+      },
+      {
+       "column": "fct_bias_std_turn_1m",
+       "label": "换手标准差乖离 1M",
+       "star": false
+      },
+      {
+       "column": "fct_bias_std_turn_3m",
+       "label": "换手标准差乖离 3M",
+       "star": false
+      },
+      {
+       "column": "fct_bias_std_turn_6m",
+       "label": "换手标准差乖离 6M",
+       "star": false
+      }
+     ],
+     "logic": "换手率水平、相对 24 个月均值的乖离、以及换手率的波动，反映交易拥挤与分歧。换手越低、越稳定，未来收益通常越好，整体为负向。"
+    },
+    {
+     "key": "volatility",
+     "name": "波动率",
+     "report": "华泰证券《华泰单因子测试之波动率类因子——华泰多因子系列之六》（2017-03-27）",
+     "summary": "15 个波动率因子**全部负向**（波动越高，未来收益越低）；`high_r_std_4m` 的 Rank IC 最强（−9.41%），`id2_std_up_3m` 的 ICIR 最高（−0.694）、`id2_std_umd_3m` 的有效方向月胜率最高（72.7%）。id2 家族（剔除市场/规模/BP 后的特质波动）整体强于原始 std，但 id1 与 id2 相关 0.981，二者高度重叠。",
+     "file": "data/huatai/volatility.json",
+     "items": [
+      {
+       "column": "fct_std_1m",
+       "label": "收益波动 1M",
+       "star": false
+      },
+      {
+       "column": "fct_std_3m",
+       "label": "收益波动 3M",
+       "star": false
+      },
+      {
+       "column": "fct_std_4m",
+       "label": "收益波动 4M",
+       "star": false
+      },
+      {
+       "column": "fct_std_5m",
+       "label": "收益波动 5M",
+       "star": false
+      },
+      {
+       "column": "fct_std_6m",
+       "label": "收益波动 6M",
+       "star": false
+      },
+      {
+       "column": "fct_high_r_std_4m",
+       "label": "日内最大涨幅波动 4M",
+       "star": false
+      },
+      {
+       "column": "fct_low_r_std_4m",
+       "label": "日内最大跌幅波动 4M",
+       "star": false
+      },
+      {
+       "column": "fct_hml_r_std_5m",
+       "label": "高低波动差 5M",
+       "star": false
+      },
+      {
+       "column": "fct_hpl_r_std_5m",
+       "label": "高低波动和 5M",
+       "star": false
+      },
+      {
+       "column": "fct_id1_std_3m",
+       "label": "id1 残差波动 3M（proxy）",
+       "star": false
+      },
+      {
+       "column": "fct_id2_std_3m",
+       "label": "id2 残差波动 3M（proxy）",
+       "star": false
+      },
+      {
+       "column": "fct_id2_std_up_3m",
+       "label": "id2 残差上行波动 3M（proxy）",
+       "star": false
+      },
+      {
+       "column": "fct_id2_std_down_3m",
+       "label": "id2 残差下行波动 3M（proxy）",
+       "star": false
+      },
+      {
+       "column": "fct_id2_std_umd_3m",
+       "label": "id2 残差上行-下行 3M（proxy）",
+       "star": false
+      },
+      {
+       "column": "fct_id2_std_upd_3m",
+       "label": "id2 残差上行+下行 3M（proxy）",
+       "star": false
+      }
+     ],
+     "logic": "用日收益标准差、日内最大涨幅/跌幅的波动、以及剔除市场/规模/BP 后的残差波动度量风险。低波动股票长期有溢价，因子整体为负向；id1/id2 使用代理的市场与风格收益。"
+    },
+    {
+     "key": "technical",
+     "name": "技术",
+     "report": "华泰证券《华泰单因子测试之海量技术因子——华泰多因子系列之十一》（2019-05-21）",
+     "summary": "研报从 101 个技术因子中筛出的 7 个 Alpha（3/13/15/16/44/50/55）在本样本中**全部正向**；Rank IC 3.87%～5.21%、ICIR 0.71～0.82，是本文复现的各大类中与研报量级最接近的一类。Alpha16 的 Rank IC 最高（5.21%），Alpha44 的 ICIR 最高（0.820），Alpha3/Alpha44 的有效方向月胜率 72.7%。",
+     "file": "data/huatai/technical.json",
+     "items": [
+      {
+       "column": "fct_alpha3",
+       "label": "Alpha3",
+       "star": false
+      },
+      {
+       "column": "fct_alpha13",
+       "label": "Alpha13",
+       "star": false
+      },
+      {
+       "column": "fct_alpha15",
+       "label": "Alpha15",
+       "star": false
+      },
+      {
+       "column": "fct_alpha16",
+       "label": "Alpha16",
+       "star": false
+      },
+      {
+       "column": "fct_alpha44",
+       "label": "Alpha44",
+       "star": false
+      },
+      {
+       "column": "fct_alpha50",
+       "label": "Alpha50",
+       "star": false
+      },
+      {
+       "column": "fct_alpha55",
+       "label": "Alpha55",
+       "star": false
+      }
+     ],
+     "logic": "复现研报筛选出的 7 个量价 Alpha：对开盘价、最高价、收盘价、成交量、VWAP 做截面排序后，构造相关、协方差、时序极值等组合。方向不预设，由 IC 判断。"
+    },
+    {
+     "key": "hist_quantile",
+     "name": "历史分位数",
+     "report": "华泰证券《华泰单因子测试之历史分位数因子——华泰多因子系列之十三》（2019-10-15）",
+     "summary": "估值类历史分位数因子**全部正向**；`SP` 家族最强（`ts_rank(SP,8q)` Rank IC **+5.43%**、多空年化 **+10.02%**、月胜率 64.1%），`BP` 次之（IC +5.4%，但多空只有 +0.2%～+5.4%），`EP` 的 IC 为正但多空很弱，`DP` 最弱（2q 多空年化为负）。研报中性化后 EP/SP 最强，本实现未做行业/市值/反转/原始因子中性化，EP 的差距主要来自这一点。",
+     "file": "data/huatai/hist_quantile.json",
+     "items": [
+      {
+       "column": "fct_ts_rank_ep_2q",
+       "label": "时序分位 EP · 2季",
+       "star": false
+      },
+      {
+       "column": "fct_ts_rank_ep_4q",
+       "label": "时序分位 EP · 4季",
+       "star": false
+      },
+      {
+       "column": "fct_ts_rank_ep_8q",
+       "label": "时序分位 EP · 8季",
+       "star": false
+      },
+      {
+       "column": "fct_ts_rank_ep_12q",
+       "label": "时序分位 EP · 12季",
+       "star": false
+      },
+      {
+       "column": "fct_ts_rank_bp_2q",
+       "label": "时序分位 BP · 2季",
+       "star": false
+      },
+      {
+       "column": "fct_ts_rank_bp_4q",
+       "label": "时序分位 BP · 4季",
+       "star": false
+      },
+      {
+       "column": "fct_ts_rank_bp_8q",
+       "label": "时序分位 BP · 8季",
+       "star": false
+      },
+      {
+       "column": "fct_ts_rank_bp_12q",
+       "label": "时序分位 BP · 12季",
+       "star": false
+      },
+      {
+       "column": "fct_ts_rank_sp_2q",
+       "label": "时序分位 SP · 2季",
+       "star": false
+      },
+      {
+       "column": "fct_ts_rank_sp_4q",
+       "label": "时序分位 SP · 4季",
+       "star": false
+      },
+      {
+       "column": "fct_ts_rank_sp_8q",
+       "label": "时序分位 SP · 8季",
+       "star": false
+      },
+      {
+       "column": "fct_ts_rank_sp_12q",
+       "label": "时序分位 SP · 12季",
+       "star": false
+      },
+      {
+       "column": "fct_ts_rank_dp_2q",
+       "label": "时序分位 DP · 2季",
+       "star": false
+      },
+      {
+       "column": "fct_ts_rank_dp_4q",
+       "label": "时序分位 DP · 4季",
+       "star": false
+      },
+      {
+       "column": "fct_ts_rank_dp_8q",
+       "label": "时序分位 DP · 8季",
+       "star": false
+      },
+      {
+       "column": "fct_ts_rank_dp_12q",
+       "label": "时序分位 DP · 12季",
+       "star": false
+      }
+     ],
+     "logic": "把 EP、BP、SP、DP 放到个股自身过去 2/4/8/12 个季度的历史中取分位数，衡量当前估值相对自身历史的极端程度。分位越高，未来收益越高（估值类正向）。"
+    }
+   ]
+  }
+ ]
+}

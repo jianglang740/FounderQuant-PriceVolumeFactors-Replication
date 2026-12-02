@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>因子看板 · 卖方量化因子复现</title>
+  <meta name="description" content="方正金工高频量价因子与华泰证券大类因子的只读复现看板">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="打开侧栏">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="#/">
+      <span class="brand-mark">F</span>
+      <span class="brand-text">
+        <span class="brand-title">卖方量化因子复现</span>
+        <span class="brand-sub">Factor Dashboard</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="站点导航">
+      <a class="topnav-link active" href="index.html">因子看板</a>
+      <a class="topnav-link" href="data-source.html">数据源</a>
+      <a class="topnav-link" href="framework.html">回测框架</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="搜索因子 / 子因子…" autocomplete="off">
+      </div>
+      <nav id="nav" class="nav" aria-label="因子导航"></nav>
+      <div class="sidebar-foot">
+        <span id="generatedAt">—</span> · 本地回测数据 · 只读
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <div id="content" class="content">
+        <div class="loading"><span class="spinner"></span>正在加载因子数据…</div>
+      </div>
+    </main>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <script src="vendor/echarts.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
