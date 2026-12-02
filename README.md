@@ -1,5 +1,7 @@
 # SellSide Multifactor Replication
 
+**因子看板**：<https://jianglang740.github.io/SellSide-Multifactor-Replication/>
+
 本仓库是**多份卖方多因子研报的独立复现工作区**，目前包含两个平行子项目：
 
 | 子项目 | 复现对象 | 规范 | 数据基础 |
@@ -11,7 +13,7 @@
 
 - `行情数据/` —— 第三方全 A 行情集（1 分钟线 + 日线 + 码表），只读，不入版本库；
   字段、单位与已知问题见 [行情数据/README.md](行情数据/README.md)。
-- `通用初步回测框架（两份面板数据）.py` —— 唯一标准回测框架，子项目只能调用，不能改其口径。
+- `通用初步回测框架（两份面板数据）.py` —— 唯一标准回测框架，子项目只能调用，不能改其口径；仓库：[fct_backtest](https://github.com/jianglang740/fct_backtest.git)。
 
 ## 目录结构
 
@@ -84,4 +86,4 @@ EPcut/NCFP/OCFP/FCFP/EV2EBITDA/PEG（需财报）。每个已完成大类均含 
 - 所有回测一律走仓库根目录的统一框架；子项目规范中另有约定的，以子项目规范为准。
 - `行情数据/` 只读；`*.parquet`、冒烟/敏感性产物、`__pycache__`、`.DS_Store` 等不入版本库（见 `.gitignore`）。
 
-*更新日期：2026-12-01。*
+*更新日期：2026-12-02。*
